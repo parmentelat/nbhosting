@@ -85,9 +85,9 @@ http {
         # Protect against the BEAST attack by preferring RC4-SHA when using SSLv3 and TLS protocols.
         # Note that TLSv1.1 and TLSv1.2 are immune to the beast attack
         # but only work with OpenSSL v1.0.1 and higher and has limited client support.
-        ssl_protocols              TLSv1 TLSv1.1 TLSv1.2;
-        ssl_ciphers                HIGH:RC4:!EXPORT:!ADH:!MD5;
-        ssl_prefer_server_ciphers  on;
+        ssl_protocols  TLSv1.2 TLSv1.3;
+        ssl_ciphers    ECDHE+AESGCM:ECDHE+CHACHA20:!aNULL:!MD5;
+        ssl_prefer_server_ciphers off;
 
         # Optimize SSL by caching session parameters for 10 minutes.
         # This cuts down on the number of expensive SSL handshakes.
