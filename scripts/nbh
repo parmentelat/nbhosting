@@ -432,7 +432,11 @@ function add-student-in-course() {
             group_creation_option="-g $student"
         fi
         -echo-stderr Creating disabled login $student
-        useradd $group_creation_option --no-create-home --home-dir $STUDENT_home $student || {
+        # no subordinate ids for students: they are not needed, and with
+        # shadow-utils 4.20 checking /etc/sub[ug]id costs 2 user lookups
+        # per entry, i.e. many minutes with tens of thousands of students
+        useradd -K SUB_UID_COUNT=0 -K SUB_GID_COUNT=0 \
+            $group_creation_option --no-create-home --home-dir $STUDENT_home $student || {
             -echo-stderr Failed to create login $student - aborting;
             return 1
         }
