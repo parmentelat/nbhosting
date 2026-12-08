@@ -714,7 +714,7 @@ function run-container-for-student-in-course() {
         MOUNTS="${MOUNTS} -v ${config}:/home/jovyan/.jupyter/${relpath}:ro"
     done
     command="podman run --name $container
-                -p $port:8888
+                -p 127.0.0.1:$port:8888
                 --user root
                 --cap-add=CAP_AUDIT_WRITE
                 --entrypoint=
